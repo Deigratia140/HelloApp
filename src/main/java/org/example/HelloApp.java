@@ -3,8 +3,22 @@ package org.example;
 public class HelloApp {
     public static void main(String[] args) {
 
-        String name = (args.length > 0) ? args[0] : "World";
+        StringBuilder names = new StringBuilder();
 
-        System.out.println("Hello, " + name + "!");
+        if (args.length == 0) {
+            names.append("World");
+        } else {
+            int count = 0;
+
+            for (String name : args) {
+                if (count > 0) {
+                    names.append(", ");
+                }
+                names.append(name);
+                count++;
+            }
+        }
+
+        System.out.println("Hello, " + names + "!");
     }
 }
