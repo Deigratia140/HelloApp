@@ -3,22 +3,25 @@ package org.example;
 public class HelloApp {
     public static void main(String[] args) {
 
-        StringBuilder names = new StringBuilder();
+        String result;
 
         if (args.length == 0) {
-            names.append("World");
+            result = "World";
         } else {
-            int count = 0;
+            StringBuilder nameBuilder = new StringBuilder();
 
             for (String name : args) {
-                if (count > 0) {
-                    names.append(", ");
-                }
-                names.append(name);
-                count++;
+                nameBuilder.append(name).append(", ");
+            }
+
+            // remove last ", "
+            if (nameBuilder.length() > 0) {
+                result = nameBuilder.substring(0, nameBuilder.length() - 2);
+            } else {
+                result = "World";
             }
         }
 
-        System.out.println("Hello, " + names + "!");
+        System.out.println("Hello, " + result + "!");
     }
 }
